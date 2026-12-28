@@ -28,14 +28,18 @@ const labels = {
 const title = (id) => labels[id] || catalog[id]?.title || "";
 const link = (id, text = title(id)) =>
   '<a href="#' + id + '">' + escapeHTML(text) + "</a>";
-const menu = (ids) =>
-  ids
+function sideMenu(group, family) {
+  if (group !== "제품소개") return groups[group].map((id) => link(id)).join("");
+  return `<div class="product-tree"><h2>제품소개</h2>${products
     .map(
-      (id) =>
-        (headings[id] ? "<strong>" + headings[id] + "</strong>" : "") +
-        link(id),
+      ([start]) =>
+        `<details name="product-section" ${start === family ? "open" : ""}>
+      <summary>${escapeHTML(headings[start])}${chevron}</summary>
+      ${navLinks(familyIds(start))}
+    </details>`,
     )
-    .join("");
+    .join("")}</div>`;
+}
 let timer,
   token = "",
   posts = [];
@@ -197,7 +201,7 @@ function showBranch(btn, byHover = false) {
   }
   document.body.classList.toggle(
     "mega-open",
-    !mobile.matches && btn?.parentElement.classList.contains("catalog"),
+    !mobile.matches && !!btn && btn.parentElement.classList.contains("catalog"),
   );
 }
 function closeMenu() {
@@ -585,7 +589,7 @@ function render() {
     '<div class="banner"><div class="wrap">' +
     group +
     '</div></div><div class="wrap layout"><aside>' +
-    menu(groups[group]) +
+    sideMenu(group, family) +
     "</aside><article>" +
     (groups[group].length > 1
       ? `<select class="section-picker" aria-label="하위 메뉴">${options}</select>`
@@ -602,9 +606,12 @@ function render() {
     "</article></div>";
   if ($(".section-picker"))
     $(".section-picker").onchange = (e) => (location.hash = e.target.value);
-  document
-    .querySelectorAll("aside a")
-    .forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
+  document.querySelectorAll("aside a").forEach((a) => {
+    if (a.hash === "#" + id) {
+      a.classList.add("active");
+      a.setAttribute("aria-current", k === id ? "page" : "location");
+    }
+  });
 }
 window.onhashchange = render;
 render();

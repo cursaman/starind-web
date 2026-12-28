@@ -465,3 +465,80 @@ body:has(#drawer[open]) {
     }
   }
 }
+.product-tree {
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.product-tree h2 {
+  margin: 0;
+  padding: 18px;
+  background: #162e49;
+  color: white;
+  text-align: center;
+  font-size: 21px;
+}
+.product-tree details + details {
+  border-top: 1px solid var(--rule);
+}
+.product-tree summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  list-style: none;
+  border: 0;
+  padding: 15px 14px;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.product-tree summary::-webkit-details-marker {
+  display: none;
+}
+.product-tree summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
+}
+.product-tree summary svg {
+  transform: rotate(-90deg);
+}
+.product-tree details[open] summary svg {
+  transform: none;
+}
+.product-tree details[open] summary,
+.product-tree summary:hover {
+  color: var(--blue);
+}
+.product-tree details[open] {
+  padding-bottom: 6px;
+  background: #f6f9fd;
+}
+.product-tree a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  font-size: 15px;
+  color: #415570;
+  border-radius: 0;
+}
+.product-tree a:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #9eb0c4;
+}
+.product-tree a.active,
+.product-tree a:hover {
+  color: var(--blue);
+  background: #e4efff;
+}
+.product-tree a.active:before {
+  background: var(--blue);
+}
+.product-tree a:focus-visible {
+  outline-offset: -3px;
+}
