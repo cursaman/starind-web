@@ -1,0 +1,256 @@
+body {
+  font-family: "Malgun Gothic", sans-serif;
+  letter-spacing: -0.035em;
+  color: #0c2139;
+}
+.bar {
+  height: 82px;
+}
+.bar img {
+  width: 151px;
+}
+.bar > a:first-child {
+  padding: 0;
+}
+nav button {
+  font-size: 17px;
+  font-weight: 600;
+}
+nav {
+  gap: 36px;
+}
+.find {
+  margin-left: 30px;
+}
+.hero,
+.hero.second {
+  background:
+    linear-gradient(90deg, #06192ff5, #082644a8 46%, #103a6014 95%),
+    url(media/slider-01.jpg) center 46% / cover;
+}
+.hero.second {
+  background-image:
+    linear-gradient(90deg, #06192ff5, #082644a8 46%, #103a6014 95%),
+    url(media/slider-02.jpg);
+}
+.hero .wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  text-align: left;
+  height: clamp(540px, 65vh, 735px);
+  position: relative;
+  padding-bottom: 32px;
+}
+.eyebrow {
+  color: #0066c1;
+  font: 700 13px Arial;
+  letter-spacing: 0.18em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow:before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: currentColor;
+}
+.hero .eyebrow,
+.company .eyebrow {
+  color: #79d9ff;
+}
+.hero h1 {
+  font-size: clamp(50px, 5vw, 82px);
+  line-height: 1.18;
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  transform: none;
+  margin: 23px 0 18px;
+  text-shadow: none;
+}
+.hero p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #deebf5;
+  margin: 0 0 32px;
+}
+.actions,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.actions a {
+  padding: 13px 27px;
+  border: 1px solid #ffffff85;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+}
+.actions a:first-child,
+.actions a:hover {
+  background: #086fde;
+  border-color: #086fde;
+}
+.controls {
+  position: absolute;
+  bottom: 30px;
+  font: 14px Arial;
+  color: #becad4;
+}
+.controls span {
+  color: white;
+}
+.controls i {
+  width: 85px;
+  height: 2px;
+  background: linear-gradient(90deg, white 50%, #ffffff55 50%);
+}
+.second i {
+  transform: rotate(180deg);
+}
+.hero button {
+  position: static;
+  border-radius: 100%;
+  background: none;
+  border: 1px solid #fff6;
+  width: 36px;
+  height: 36px;
+  font-size: 19px;
+  padding: 0;
+  color: white;
+}
+.hero button:first-of-type {
+  margin-left: 12px;
+}
+.hero button:hover {
+  background: #fff3;
+}
+.portfolio {
+  padding: 66px 0 76px;
+}
+.portfolio .line {
+  border: 0;
+  margin: 10px 0 28px;
+  padding: 0;
+  align-items: baseline;
+}
+.portfolio .line a {
+  font-weight: bold;
+  color: #145589;
+}
+h2 {
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: -0.06em;
+  margin: 12px 0 22px;
+}
+.portfolio h2 {
+  margin: 0;
+}
+h2:before,
+h2:after {
+  display: none;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.tiles a {
+  border: 1px solid #d9e2eb;
+  transition: 0.2s;
+}
+.tiles a:hover {
+  transform: translateY(-4px);
+  border-color: #0072d6;
+}
+.tiles img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  padding: 15px;
+}
+.tiles div {
+  padding: 18px 15px;
+  background: #f2f6fa;
+  font-size: 17px;
+  font-weight: bold;
+}
+.tiles span {
+  float: right;
+  color: #0865ad;
+}
+.tiles small {
+  display: block;
+  font-weight: 400;
+  color: #526578;
+}
+.company {
+  color: white;
+  padding: 50px;
+  background:
+    linear-gradient(90deg, #061c35, #09274988),
+    url(media/slider-02.jpg) center/cover;
+}
+.company p {
+  max-width: 550px;
+}
+.pair h2 {
+  font-size: 28px;
+}
+@media (max-width: 900px) {
+  .bar {
+    height: 68px;
+  }
+  .bar img {
+    width: 130px;
+  }
+  .find {
+    margin-left: 0;
+  }
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tiles img {
+    height: 130px;
+    padding: 5px;
+  }
+  .tiles div {
+    font-size: 15px;
+    padding: 10px;
+  }
+  .hero .wrap {
+    width: 89%;
+    height: 530px;
+  }
+  .hero h1 {
+    font-size: clamp(35px, 9vw, 55px);
+  }
+  .hero p {
+    font-size: 16px;
+    max-width: 340px;
+  }
+  .actions a {
+    padding: 12px 17px;
+    font-size: 14px;
+  }
+  .portfolio {
+    padding: 40px 0;
+  }
+  .company {
+    padding: 30px 18px;
+  }
+  h2 {
+    font-size: 27px;
+  }
+  .portfolio .line a {
+    font-size: 13px;
+  }
+  .controls {
+    bottom: 23px;
+  }
+}

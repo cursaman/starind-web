@@ -129,33 +129,35 @@ function board(id) {
       )
       .join("") +
     (id === "41"
-      ? children(id)
-          .map(
-            (k) =>
-              '<div class="line">' +
-              link(k, "본 게시글은 테스트 공지사항 입니다.") +
-              "<small>20.05.27</small></div>",
-          )
-          .join("")
+      ? posts.some((p) => p.kind === "41")
+        ? ""
+        : "등록된 새 공지사항이 없습니다."
       : Object.values(catalog).map(downloads).join(""))
   );
 }
 function home() {
-  main.innerHTML = `<section class="hero"><div class="wrap"><h1>최고의 품질<br>고객만족<br>스타인더스트리의<br>핵심입니다.</h1></div><button aria-label="이전 배너">prev</button><button aria-label="다음 배너">next</button></section>
-<section class="gray"><div class="wrap split"><div><h2>제품소개</h2><div class="buttons">${[
-    [28, "AVENTICS 유공압부품"],
-    [27, "액츄에이터"],
-    [24, "비례제어밸브"],
-    [21, "시스템"],
-    [30, "AIR&GAS 모듈 솔루션"],
-  ]
-    .map(([id, name]) => link(id, name))
-    .join(
-      "",
-    )}</div></div><img src="media/mainproduct.png" alt="산업용 밸브"></div></section>
-<div class="wrap pair"><section><img src="media/maincon1.png" alt=""><h3>고객 만족극대화를 위해 노력하겠습니다.</h3>신속한 대응과 납기 준수<br>거래 안전을 위해 내실경영 구축<br>고객과 함께 성장하는 상생 비즈니스</section><section><img src="media/maincon2.png" alt=""><h3>품질경영에 힘쓰겠습니다.</h3>지속적인 연구개발을 통한 역량 강화<br>품질 불량 제로를 위한 지속적인 모니터링</section>
-<section><h2>공지사항</h2>${board("41")}</section><section><h2>고객센터</h2><h3><a href="tel:0516099977">051-609-9977</a></h3>평일 08:30~17:30　주말·공휴일 휴무<div class="buttons">${link(42, "온라인 견적문의") + link(43)}</div></section></div>`;
-  const move = () => $(".hero")?.classList.toggle("second");
+  const products = [
+    [21, "산업용 시스템", "선박 · 발전소 · 일반산업", "21-3"],
+    [24, "밸브 및 액츄에이터", "선박 · 발전소 · 의료기기", "24-1"],
+    [28, "AVENTICS 유공압부품", "산업용 및 선박용 부품", "28-1"],
+    [30, "AIR & GAS 모듈", "SCR · LNG · 암모니아", "34"],
+  ];
+  main.innerHTML = `<section class="hero"><div class="wrap">
+<div class="eyebrow">STAR INDUSTRIES</div>
+<h1>산업용 유체 제어<br>시스템과 밸브</h1>
+<p>선박과 발전소, 산업 현장에 맞는 유공압 시스템을 설계하고 제작합니다.</p>
+<div class="actions"><a href="#search">제품 검색　 ↗</a><a href="#42">견적문의　 →</a></div>
+<div class="controls"><span>01</span><i></i>02<button aria-label="이전 배너">←</button><button aria-label="다음 배너">→</button></div></div></section>
+<section class="wrap portfolio"><div class="eyebrow">PRODUCTS</div><div class="line"><h2>제품소개</h2><a href="#31">기술자료 다운로드　↓</a></div>
+<div class="tiles">${products.map(([id, name, desc, key]) => ('<a href="#' + id + '"><img src="' + id === 30 ? "media/mainproduct.png" : catalog[key].pics[0] + '" alt=""><div>' + name + " <span>↗</span><small>" + desc + "</small></div></a>")).join("")}</div></section>
+<section class="wrap company"><div class="eyebrow">STAR INDUSTRIES</div><h2>스타인더스트리</h2><p>선박 엔진의 연료 제어부터 발전소의 분진 저감까지, 현장의 요구에 맞춰 제어 장치와 밸브를 개발합니다.</p><div class="actions"><a href="#11">회사소개　→</a><a href="#14">보유기술　→</a></div></section>
+<section class="wrap pair"><section><h2>공지사항</h2>${board("41")}</section><section><h2>기술 상담</h2><h3><a href="tel:0516099977">051-609-9977</a></h3>평일 08:30~17:30　주말·공휴일 휴무<div class="buttons">${link(42) + link(43)}</div></section></section>`;
+  const move = () => {
+    const second = $(".hero")?.classList.toggle("second");
+    if ($(".controls span"))
+      $(".controls span").textContent = second ? "02" : "01";
+  };
+
   document.querySelectorAll(".hero button").forEach(
     (b) =>
       (b.onclick = () => {
@@ -258,10 +260,16 @@ function render() {
       '<article class="wrap"><h1>제품 및 보유기술 검색</h1><input type="search" placeholder="제품명 또는 키워드를 입력하세요"><div id="results"></div></article>';
     const input = $("input[type=search]");
     input.oninput = () => {
-      const keys = entries.filter(
+      const keys = [...entries, "29", "30", "33", "34"].filter(
         (key) =>
           !key.startsWith("41") &&
-          [title(key), catalog[key].text, title(key.split("-")[0])]
+          [
+            title(key),
+            catalog[key].text,
+            title(key.split("-")[0]),
+            headings[key.split("-")[0]],
+            catalog[key].title,
+          ]
             .join(" ")
             .toLowerCase()
             .includes(input.value.trim().toLowerCase()),
