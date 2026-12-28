@@ -91,7 +91,10 @@ const catalog = {
     "pics": [
       "media/5ac39688097c.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-21-1-0.jpg"
+    ]
   },
   "21-2": {
     "title": "엔진 공압 블럭화 시스템 II",
@@ -99,7 +102,10 @@ const catalog = {
     "pics": [
       "media/5629cb42fff6.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-21-2-0.jpg"
+    ]
   },
   "21-3": {
     "title": "엔진 공압 블럭화 시스템 III",
@@ -107,7 +113,10 @@ const catalog = {
     "pics": [
       "media/57e876865e28.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-21-3-0.jpg"
+    ]
   },
   "21": {
     "title": "선박",
@@ -124,7 +133,11 @@ const catalog = {
       "media/7c0c01828e3d.jpg",
       "media/f7954bb439c2.png"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-22-1-0.jpg",
+      "media/product-22-1-1.png"
+    ]
   },
   "22-2": {
     "title": "대용량 AIR & WATER 압력 제어 시스템 II",
@@ -133,7 +146,11 @@ const catalog = {
       "media/5bd41f73eeb1.jpg",
       "media/b69865b11b70.png"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-22-2-0.jpg",
+      "media/product-22-2-1.png"
+    ]
   },
   "22-3": {
     "title": "발전소 공압 콘트롤 시스템 I",
@@ -141,7 +158,10 @@ const catalog = {
     "pics": [
       "media/2590fe24f7b6.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-22-3-0.jpg"
+    ]
   },
   "22-4": {
     "title": "발전소 공압 콘트롤 시스템 II",
@@ -149,7 +169,10 @@ const catalog = {
     "pics": [
       "media/fba257475ed8.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-22-4-0.jpg"
+    ]
   },
   "22": {
     "title": "발전소",
@@ -166,7 +189,10 @@ const catalog = {
     "pics": [
       "media/10ff0111aca6.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-23-1-0.jpg"
+    ]
   },
   "23-2": {
     "title": "COKES 자동화 콘트롤 시스템 II",
@@ -174,7 +200,10 @@ const catalog = {
     "pics": [
       "media/85570a88a850.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-23-2-0.jpg"
+    ]
   },
   "23-3": {
     "title": "오페라 하우스 SAFETY GUIDE 콘트롤 시스템",
@@ -202,7 +231,10 @@ const catalog = {
     "pics": [
       "media/774b14d91d48.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-24-1-0.jpg"
+    ]
   },
   "24-2": {
     "title": "엔진 윤활용 고압 NON LEAKAGE VALVE",
@@ -225,7 +257,10 @@ const catalog = {
     "pics": [
       "media/7755545c669b.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-25-1-0.jpg"
+    ]
   },
   "25": {
     "title": "발전소",
@@ -241,7 +276,10 @@ const catalog = {
     "pics": [
       "media/ea2e5bf29d7a.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-26-1-0.jpg"
+    ]
   },
   "26-2": {
     "title": "산소 발생기 저압 솔레노이드 밸브 II",
@@ -249,7 +287,10 @@ const catalog = {
     "pics": [
       "media/cc3c71ecf4d5.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-26-2-0.jpg"
+    ]
   },
   "26": {
     "title": "의료기기",
@@ -265,7 +306,10 @@ const catalog = {
     "pics": [
       "media/d6d85e26b0ce.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-1-0.jpg"
+    ]
   },
   "27-2": {
     "title": "게이트 밸브용 실린더",
@@ -274,7 +318,11 @@ const catalog = {
       "media/e45c1bfff040.jpg",
       "media/49db027cf78d.png"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-2-0.jpg",
+      "media/product-27-2-1.png"
+    ]
   },
   "27-3": {
     "title": "ROTARY 포지셔닝 엑츄에이터",
@@ -282,7 +330,10 @@ const catalog = {
     "pics": [
       "media/5ab1a39dfbf0.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-3-0.jpg"
+    ]
   },
   "27-4": {
     "title": "대형 컴프레샤용 포지셔닝 엑츄에이터",
@@ -290,7 +341,10 @@ const catalog = {
     "pics": [
       "media/227b1f5a88b5.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-4-0.jpg"
+    ]
   },
   "27-5": {
     "title": "발전소용 ROTARY 엑츄에이터",
@@ -298,7 +352,10 @@ const catalog = {
     "pics": [
       "media/33a817ac91d0.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-5-0.jpg"
+    ]
   },
   "27-6": {
     "title": "발전소용 대형 포지셔닝 엑츄에이터",
@@ -306,7 +363,10 @@ const catalog = {
     "pics": [
       "media/e4f6d0a7cda3.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-6-0.jpg"
+    ]
   },
   "27-7": {
     "title": "발전소용 포지셔닝 엑츄에이터",
@@ -314,7 +374,10 @@ const catalog = {
     "pics": [
       "media/0eeebfd92eda.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-7-0.jpg"
+    ]
   },
   "27-8": {
     "title": "소형 컴프레샤용 포지셔닝 엑츄에이터",
@@ -322,7 +385,10 @@ const catalog = {
     "pics": [
       "media/ace556cbe38e.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-27-8-0.jpg"
+    ]
   },
   "27": {
     "title": "액츄에이터",
@@ -344,7 +410,10 @@ const catalog = {
     "pics": [
       "media/f2dcc7db5834.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-28-1-0.jpg"
+    ]
   },
   "28-2": {
     "title": "AVENTICS 선박 공압제품 2",
@@ -352,7 +421,10 @@ const catalog = {
     "pics": [
       "media/25cf592641fa.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-28-2-0.jpg"
+    ]
   },
   "28-3": {
     "title": "AVENTICS 선박 공압제품 3",
@@ -360,7 +432,10 @@ const catalog = {
     "pics": [
       "media/6ada83b367c1.jpg"
     ],
-    "files": []
+    "files": [],
+    "originals": [
+      "media/product-28-3-0.jpg"
+    ]
   },
   "28": {
     "title": "공압부품",

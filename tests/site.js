@@ -11,9 +11,15 @@ test("catalog media", () => {
       .slice(0, -1),
   );
   assert.equal(Object.keys(data).length, 62);
-  for (const v of Object.values(data))
-    for (const file of [...v.pics, ...v.files.map((f) => f.path)])
+  for (const v of Object.values(data)) {
+    if (v.originals) assert.equal(v.originals.length, v.pics.length);
+    for (const file of [
+      ...v.pics,
+      ...(v.originals || []),
+      ...v.files.map((f) => f.path),
+    ])
       assert.ok(existsSync("public/" + file), file);
+  }
 });
 test("local boards and private inquiries", async (t) => {
   const s = spawn(process.execPath, ["server.js"], {

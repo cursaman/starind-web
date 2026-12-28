@@ -75,14 +75,17 @@ const entries = Object.keys(catalog)
   .filter((k) => k.includes("-"))
   .reverse();
 const children = (id) => entries.filter((k) => k.startsWith(id + "-"));
-const photo = (src, name) =>
+const photo = (src, name, full = src, downloadable = false) =>
   '<a target="_blank" rel="noopener" href="' +
-  src +
+  full +
   '"><img loading="lazy" src="' +
   src +
   '" alt="' +
   escapeHTML(name) +
-  '"></a>';
+  '"></a>' +
+  (downloadable
+    ? `<div class="image-links"><a href="${full}" target="_blank" rel="noopener">원본 보기 ${up}</a><a href="${full}" download="${escapeHTML(name.replace(/[\\/:*?"<>|]/g, "-"))}.${full.split(".").pop()}">이미지 저장 ${down}</a></div>`
+    : "");
 const downloads = (v) =>
   v.files
     .map(
@@ -348,7 +351,17 @@ function render() {
   else if (k === "41" || k === "31") body = board(k);
   else {
     const pics = v.pics.length ? v.pics : k === "24-2" ? catalog[24].pics : [];
-    body = pics.map((src) => photo(src, v.title)).join("") + downloads(v);
+    body =
+      pics
+        .map((src, index) =>
+          photo(
+            src,
+            v.title + (pics.length > 1 ? " " + (index + 1) : ""),
+            v.originals?.[index],
+            group === "제품소개",
+          ),
+        )
+        .join("") + downloads(v);
     if (v.text.trim() && v.text !== v.title) {
       const [intro, info] = v.text.trim().split("\n회사소개\n");
       body += "<p>" + escapeHTML(intro.replace(/^\(\(/, "(")) + "</p>";
