@@ -19,6 +19,7 @@ const types = {
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
   gif: "image/gif",
+  woff2: "font/woff2",
   pdf: "application/pdf",
 };
 http

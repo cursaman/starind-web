@@ -57,7 +57,7 @@ $("#toggle").onclick = () =>
   $("#toggle").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
 document.onclick = (e) => {
   if (e.target.closest("nav button")) {
-    const b = e.target,
+    const b = e.target.closest("nav button"),
       open = b.ariaExpanded !== "true";
     document
       .querySelectorAll("nav button")
@@ -91,8 +91,9 @@ const downloads = (v) =>
         f.path +
         '" download="' +
         escapeHTML(f.name) +
-        '">↓ ' +
+        '"><span>PDF</span> ' +
         escapeHTML(f.name) +
+        down +
         "</a>",
     )
     .join("");
@@ -135,39 +136,87 @@ function board(id) {
       : Object.values(catalog).map(downloads).join(""))
   );
 }
+const glyph = (path, size = 22, box = 24) =>
+  `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 ${box} ${box}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+const arrow = glyph("M4 12h16m-7-7 7 7-7 7");
+const up = glyph("M5 19 19 5M6 5h13v13", 20);
+const down = glyph("M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5", 19);
+const products = [
+  [
+    21,
+    "산업용 시스템",
+    "선박 · 발전소 · 일반산업",
+    "M4 46h48M8 46V23l13 6v-6l13 6v-6l14 7v16M11 24l1-15h6l1 18M15 35h5v5h-5zM26 35h5v5h-5zM37 35h5v5h-5zM14 5h2m5 0h8",
+  ],
+  [
+    24,
+    "밸브 및 액츄에이터",
+    "선박 · 발전소 · 의료기기",
+    "M4 23h5v20H4zM47 23h5v20h-5zM9 27h10a11 11 0 0 1 18 0h10M9 39h10a11 11 0 0 0 18 0h10M24 22v-5h8v5M28 17v-6M17 6h22v5H17zM23 33a5 5 0 1 0 10 0a5 5 0 1 0-10 0M14 27v12m28-12v12",
+  ],
+  [
+    28,
+    "AVENTICS 유공압부품",
+    "공압부품 · 유압부품",
+    "M6 18h31v21H6zM11 18v21m21-21v21M6 23H3v11h3m31-9h13v7H37m8-7v7M12 18v-6h6v6m8 0v-6h6v6M12 39v5m19-5v5M17 23h9m-9 5h9m-9 5h9",
+  ],
+  [
+    30,
+    "AIR & GAS 모듈",
+    "SCR · LNG · 암모니아",
+    "M7 21h14v23H7zM35 21h14v23H35zM11 44v4h6v-4m22 0v4h6v-4M4 26h17m14 0h17M14 21v-5h6m16 0h6v5M21 35h14M28 24v11m0-27a8 8 0 1 1 0 16a8 8 0 1 1 0-16m0 8 3-3M11 31v7m28-7v7",
+  ],
+];
 function home() {
-  const products = [
-    [21, "산업용 시스템", "선박 · 발전소 · 일반산업", "21-3"],
-    [24, "밸브 및 액츄에이터", "선박 · 발전소 · 의료기기", "24-1"],
-    [28, "AVENTICS 유공압부품", "산업용 및 선박용 부품", "28-1"],
-    [30, "AIR & GAS 모듈", "SCR · LNG · 암모니아", "34"],
-  ];
   main.innerHTML = `<section class="hero"><div class="wrap">
 <div class="eyebrow">STAR INDUSTRIES</div>
 <h1>산업용 유체 제어<br>시스템과 밸브</h1>
 <p>선박과 발전소, 산업 현장에 맞는 유공압 시스템을 설계하고 제작합니다.</p>
-<div class="actions"><a href="#search">제품 검색　 ↗</a><a href="#42">견적문의　 →</a></div>
-<div class="controls"><span>01</span><i></i>02<button aria-label="이전 배너">←</button><button aria-label="다음 배너">→</button></div></div></section>
-<section class="wrap portfolio"><div class="eyebrow">PRODUCTS</div><div class="line"><h2>제품소개</h2><a href="#31">기술자료 다운로드　↓</a></div>
-<div class="tiles">${products.map(([id, name, desc, key]) => ('<a href="#' + id + '"><img src="' + id === 30 ? "media/mainproduct.png" : catalog[key].pics[0] + '" alt=""><div>' + name + " <span>↗</span><small>" + desc + "</small></div></a>")).join("")}</div></section>
-<section class="wrap company"><div class="eyebrow">STAR INDUSTRIES</div><h2>스타인더스트리</h2><p>선박 엔진의 연료 제어부터 발전소의 분진 저감까지, 현장의 요구에 맞춰 제어 장치와 밸브를 개발합니다.</p><div class="actions"><a href="#11">회사소개　→</a><a href="#14">보유기술　→</a></div></section>
-<section class="wrap pair"><section><h2>공지사항</h2>${board("41")}</section><section><h2>기술 상담</h2><h3><a href="tel:0516099977">051-609-9977</a></h3>평일 08:30~17:30　주말·공휴일 휴무<div class="buttons">${link(42) + link(43)}</div></section></section>`;
-  const move = () => {
-    const second = $(".hero")?.classList.toggle("second");
-    if ($(".controls span"))
-      $(".controls span").textContent = second ? "02" : "01";
+<div class="actions"><a href="#products">제품 둘러보기 ${arrow}</a><a href="#11">회사소개 ${up}</a></div>
+<div class="controls"><button aria-label="이전 배너">${glyph("M15 5l-7 7 7 7")}</button><b>01</b><i></i>03<button aria-label="다음 배너">${glyph("M9 5l7 7-7 7")}</button><button aria-label="자동 재생 정지"></button></div></div></section>
+<section class="wrap portfolio" id="products"><div class="eyebrow">PRODUCTS</div><div class="line"><h2>제품소개</h2><a href="#31">기술자료 다운로드 ${down}</a></div>
+<div class="tiles">${products.map(([id, name, desc, path]) => `<a href="#${id}"><div>${glyph(path, 54, 56)}${up}</div><h3>${name}</h3><span>${desc}</span></a>`).join("")}</div></section>
+<section class="company"><div class="wrap"><div class="eyebrow">TECHNOLOGY</div><h2>스타인더스트리의 보유기술</h2><p>선박의 배기가스 처리부터 발전소의 분진 저감까지,<br>현장에 필요한 제어 장치와 밸브를 개발합니다.</p><div class="actions"><a href="#14">보유기술 보기 ${arrow}</a></div></div></section>
+<div class="wrap pair"><section><div class="eyebrow">CUSTOMER SERVICE</div><h2>기술 상담 및 견적문의</h2><a href="tel:0516099977">051-609-9977</a><p>평일 08:30 – 17:30　주말 및 공휴일 휴무</p></section><section>${[
+    [42, "견적문의"],
+    [43, "고객문의"],
+    [31, "자료실"],
+    [41, "공지사항"],
+  ]
+    .map(([id, label]) => `<a href="#${id}">${label}${up}</a>`)
+    .join("")}</section></div>`;
+  const hero = $(".hero"),
+    [prev, next, play] = hero.querySelectorAll("button");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let slide = 0;
+  function move(n) {
+    slide = (slide + n + 3) % 3;
+    hero.dataset.slide = slide;
+    $(".controls b").textContent = "0" + (slide + 1);
+  }
+  function playback(run) {
+    clearInterval(timer);
+    timer = run ? setInterval(() => move(1), 10000) : null;
+    play.innerHTML = glyph(run ? "M9 6v12m6-12v12" : "M8 5v14l10-7Z", 18);
+    play.ariaLabel = run ? "자동 재생 정지" : "자동 재생 시작";
+  }
+  prev.onclick = () => {
+    playback(false);
+    move(-1);
   };
-
-  document.querySelectorAll(".hero button").forEach(
-    (b) =>
-      (b.onclick = () => {
-        clearInterval(timer);
-        move();
-      }),
-  );
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    timer = setInterval(move, 6500);
+  next.onclick = () => {
+    playback(false);
+    move(1);
+  };
+  play.onclick = () => playback(!timer);
+  playback(!motion);
+  $(".actions a").onclick = (e) => {
+    e.preventDefault();
+    $("#products").scrollIntoView({ behavior: motion ? "instant" : "smooth" });
+  };
+  if (location.hash === "#products") $("#products").scrollIntoView();
 }
+
 async function api(route, data) {
   const r = await fetch("/api/" + route, {
     method: "POST",
@@ -267,7 +316,7 @@ function render() {
   token = "";
   if (k === "search") {
     main.innerHTML =
-      '<article class="wrap"><h1>제품 및 보유기술 검색</h1><input type="search" placeholder="제품명 또는 키워드를 입력하세요"><div id="results"></div></article>';
+      '<article class="wrap"><h1>제품 및 보유기술 검색</h1><input type="search" aria-label="제품 검색" placeholder="제품명 또는 키워드를 입력하세요"><div id="results"></div></article>';
     const input = $("input[type=search]");
     input.oninput = () => {
       const keys = [...entries, "29", "30", "33", "34"].filter(
@@ -300,32 +349,62 @@ function render() {
   else {
     const pics = v.pics.length ? v.pics : k === "24-2" ? catalog[24].pics : [];
     body = pics.map((src) => photo(src, v.title)).join("") + downloads(v);
-    if (v.text !== v.title)
-      body += "<p>" + escapeHTML(v.text.trim().replace(/^\(\(/, "(")) + "</p>";
+    if (v.text.trim() && v.text !== v.title) {
+      const [intro, info] = v.text.trim().split("\n회사소개\n");
+      body += "<p>" + escapeHTML(intro.replace(/^\(\(/, "(")) + "</p>";
+      if (info) {
+        const fields = info.split("\n");
+        body +=
+          "<dl>" +
+          fields
+            .map((field, i) =>
+              i % 2
+                ? "<dd>" + escapeHTML(field) + "</dd>"
+                : "<dt>" + escapeHTML(field) + "</dt>",
+            )
+            .join("") +
+          "</dl>";
+      }
+    }
     if (k === "15")
       body +=
         '<a class="btn" href="https://map.naver.com/p/search/부산%20사상구%20사상로470번길%2024">네이버 지도에서 보기</a>';
-    if (children(k).length) body += cards(children(k));
+    if (children(k).length) body = cards(children(k)) + body;
     if (k !== id) body += link(id, "← 목록으로");
     if (group === "제품소개")
       body += '<div class="buttons">' + link(42) + link(43) + "</div>";
   }
+  const family = Object.keys(headings)
+    .reverse()
+    .find((key) => Number(id) >= Number(key));
+  const section = group === "제품소개" ? headings[family] : group;
+  const options = groups[group]
+    .map(
+      (n) =>
+        `<option value="${n}" ${String(n) === id ? "selected" : ""}>${headings[n] ? headings[n] + " · " : ""}${escapeHTML(title(n))}</option>`,
+    )
+    .join("");
   main.innerHTML =
     '<div class="banner"><div class="wrap">' +
     group +
     '</div></div><div class="wrap layout"><aside>' +
     menu(groups[group]) +
-    "</aside><article><small>" +
-    link("home", "Home") +
+    "</aside><article>" +
+    (groups[group].length > 1
+      ? `<select class="section-picker" aria-label="하위 메뉴">${options}</select>`
+      : "") +
+    "<small>" +
+    link("home", "홈") +
     "　/　" +
-    group +
-    "　/　" +
-    link(id) +
+    escapeHTML(section) +
+    (group === title(id) ? "" : "　/　" + link(id)) +
     "</small><h1>" +
-    escapeHTML(title(k)) +
+    escapeHTML(k === "31" ? "기술자료 다운로드" : title(k)) +
     "</h1>" +
     body +
     "</article></div>";
+  if ($(".section-picker"))
+    $(".section-picker").onchange = (e) => (location.hash = e.target.value);
   document
     .querySelectorAll("aside a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
@@ -334,6 +413,6 @@ window.onhashchange = render;
 render();
 refresh()
   .then(() => {
-    if (["41", "31", "home", ""].includes(location.hash.slice(1))) render();
+    if (localServer && ["41", "31"].includes(location.hash.slice(1))) render();
   })
   .catch(() => {});
