@@ -19,28 +19,21 @@
       crossorigin
     />
     <link rel="stylesheet" href="renew.css" />
+    <link rel="stylesheet" href="navigation.css" />
   </head>
   <body>
     <header>
       <div class="wrap bar">
         <a href="#home"
-          ><img
-            width="180"
-            src="media/site_logo.png"
-            alt="스타인더스트리 홈" /></a
-        ><button id="toggle" aria-label="메뉴" aria-expanded="false">☰</button>
-        <nav></nav>
-        <a class="find" href="#search" aria-label="검색"
-          ><svg
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            fill="none"
-            stroke-width="2.5"
-          >
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 7 7" /></svg></a
+          ><img width="180" src="media/site_logo.png" alt="스타인더스트리 홈"
+        /></a>
+        <nav id="primary" aria-label="주 메뉴"></nav>
+        <a
+          class="find"
+          href="#search"
+          aria-label="제품 검색"
+          aria-keyshortcuts="/"
+        ></a
         ><a class="quote" href="#42"
           >견적문의
           <svg
@@ -53,8 +46,44 @@
           >
             <path d="M5 19 19 5M6 5h13v13" /></svg
         ></a>
+        <button
+          id="toggle"
+          aria-label="전체 메뉴 열기"
+          aria-expanded="false"
+          aria-controls="drawer"
+          aria-haspopup="dialog"
+        ></button>
       </div>
     </header>
+    <dialog id="drawer" aria-label="전체 메뉴">
+      <div class="drawer-head">
+        <a href="#home"
+          ><img
+            width="116"
+            src="media/site_logo.png"
+            alt="스타인더스트리 홈" /></a
+        ><button id="dismiss" aria-label="메뉴 닫기" autofocus></button>
+      </div>
+      <div class="drawer-body">
+        <a class="quick" href="#search"
+          >제품명 또는 모델명 검색
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" /></svg
+        ></a>
+        <div id="drawer-links"></div>
+      </div>
+      <div class="drawer-actions">
+        <a href="tel:0516099977">전화 상담</a><a href="#42">견적문의</a>
+      </div>
+    </dialog>
     <main></main>
     <footer>
       <div class="wrap">

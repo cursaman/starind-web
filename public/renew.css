@@ -41,44 +41,6 @@
   .quote svg {
     display: none;
   }
-  nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    height: auto;
-    max-height: calc(100dvh - 68px);
-    overflow: auto;
-    background: white;
-    box-shadow: 0 15px 20px #03132a26;
-  }
-  nav.open,
-  nav > div {
-    display: block;
-  }
-  nav button {
-    padding: 16px 5.5%;
-    width: 100%;
-    text-align: left;
-    border-top: 1px solid var(--rule);
-  }
-  nav button:after {
-    content: "+";
-    float: right;
-  }
-  nav button[aria-expanded="true"]:after {
-    content: "−";
-  }
-  nav section {
-    position: static;
-    width: 100%;
-    max-height: none;
-    transform: none;
-    box-shadow: none;
-    border: none;
-    padding: 0 5% 10px;
-  }
   .hero p {
     max-width: 380px;
   }

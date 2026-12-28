@@ -36,38 +36,6 @@ const menu = (ids) =>
         link(id),
     )
     .join("");
-$("nav").innerHTML = Object.entries(groups)
-  .map(
-    ([group, ids]) =>
-      '<div><button aria-expanded="false">' +
-      group +
-      "</button><section>" +
-      menu(ids) +
-      "</section></div>",
-  )
-  .join("");
-function closeMenu() {
-  $("nav").classList.remove("open");
-  $("#toggle").setAttribute("aria-expanded", "false");
-  document
-    .querySelectorAll("nav button")
-    .forEach((b) => b.setAttribute("aria-expanded", "false"));
-}
-$("#toggle").onclick = () =>
-  $("#toggle").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
-document.onclick = (e) => {
-  if (e.target.closest("nav button")) {
-    const b = e.target.closest("nav button"),
-      open = b.ariaExpanded !== "true";
-    document
-      .querySelectorAll("nav button")
-      .forEach((i) => (i.ariaExpanded = "false"));
-    b.ariaExpanded = String(open);
-  } else if (!e.target.closest("#toggle")) closeMenu();
-};
-document.onkeydown = (e) => {
-  if (e.key === "Escape") closeMenu();
-};
 let timer,
   token = "",
   posts = [];
@@ -170,6 +138,184 @@ const products = [
     "M7 21h14v23H7zM35 21h14v23H35zM11 44v4h6v-4m22 0v4h6v-4M4 26h17m14 0h17M14 21v-5h6m16 0h6v5M21 35h14M28 24v11m0-27a8 8 0 1 1 0 16a8 8 0 1 1 0-16m0 8 3-3M11 31v7m28-7v7",
   ],
 ];
+const mobile = matchMedia("(max-width: 900px)");
+const nav = $("#primary"),
+  drawer = $("#drawer"),
+  toggle = $("#toggle");
+const chevron = glyph("M5 9l7 7 7-7", 15);
+const glass = glyph("M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6", 21);
+const familyOf = (id) => products.findLast(([start]) => start <= Number(id));
+const familyIds = (start) =>
+  groups.제품소개.filter((id) => familyOf(id)[0] === start);
+const shortNames = {
+  11: "인사말",
+  12: "비전",
+  13: "사업연혁",
+  15: "오시는 길",
+  28: "공압부품",
+  30: "압력 및 유량 제어",
+  33: "배기가스 저감 장치 (SCR)",
+  34: "LNG·암모니아 가스 제어",
+  35: "공기 압력 조절 및 차단",
+};
+const navLinks = (ids) =>
+  ids.map((id) => link(id, shortNames[id] || title(id))).join("");
+const folds = products
+  .map(
+    ([id, name, , icon]) => `<div class="family">
+<button type="button" aria-controls="family-${id}" aria-expanded="false">${glyph(icon, 30, 56)}${name}${chevron}</button>
+<div class="family-label">${glyph(icon, 35, 56)}${name}</div>
+<div id="family-${id}">${navLinks(familyIds(id))}</div></div>`,
+  )
+  .join("");
+const panel = (id, label, body) =>
+  `<div class="branch ${id}"><button class="trigger" aria-expanded="false" aria-controls="panel-${id}">${label}${chevron}</button><div class="panel" id="panel-${id}" hidden>${body}</div></div>`;
+nav.innerHTML =
+  panel("about", "회사소개", navLinks([11, 12, 13, 15])) +
+  panel(
+    "catalog",
+    "제품소개",
+    `<div class="wrap mega"><div class="mega-title"><a href="#products">제품 전체보기 ${arrow}</a><a href="#search">${glass} 제품 검색</a></div><div class="families">${folds}</div></div>`,
+  ) +
+  link(14) +
+  link(31) +
+  panel("service", "고객센터", navLinks(groups.고객센터));
+toggle.innerHTML = glyph("M3 5h18M3 12h18M3 19h18", 25);
+$(".find").innerHTML = glass + "<span>제품 검색</span>";
+$("#dismiss").innerHTML = glyph("M5 5l14 14M19 5 5 19", 24);
+const triggers = [...nav.querySelectorAll(".trigger")];
+let active = null,
+  hoverDelay,
+  hoverOnly = false;
+function showBranch(btn, byHover = false) {
+  clearTimeout(hoverDelay);
+  active = btn;
+  hoverOnly = byHover;
+  for (const trigger of triggers) {
+    trigger.ariaExpanded = String(trigger === btn);
+    trigger.nextElementSibling.hidden = trigger !== btn;
+  }
+  document.body.classList.toggle(
+    "mega-open",
+    !mobile.matches && btn?.parentElement.classList.contains("catalog"),
+  );
+}
+function closeMenu() {
+  showBranch(null);
+  if (drawer.open) drawer.close();
+  toggle.ariaExpanded = "false";
+}
+function syncMenu() {
+  closeMenu();
+  if (mobile.matches) $("#drawer-links").append(nav);
+  else $(".find").before(nav);
+}
+function markRoute(id) {
+  const current = id === "products" ? "products" : String(Number(id));
+  for (const a of nav.querySelectorAll("a")) {
+    if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  for (const b of triggers)
+    b.classList.toggle(
+      "selected",
+      !!b.nextElementSibling.querySelector("[aria-current]"),
+    );
+  $(".find").classList.toggle("selected", id === "search");
+}
+function expandFamily(button) {
+  for (const btn of nav.querySelectorAll(".family button"))
+    btn.ariaExpanded = String(btn === button);
+}
+toggle.onclick = () => {
+  drawer.showModal();
+  toggle.ariaExpanded = "true";
+  const selected = nav.querySelector(".selected");
+  showBranch(selected || null);
+  expandFamily(nav.querySelector(".family:has([aria-current]) button"));
+  $(".drawer-body").scrollTop = 0;
+};
+$("#dismiss").onclick = closeMenu;
+drawer.oncancel = () => closeMenu();
+drawer.onclick = (e) => {
+  if (e.target === drawer) closeMenu();
+};
+for (const btn of triggers) {
+  btn.onclick = () => showBranch(active === btn && !hoverOnly ? null : btn);
+  btn.parentElement.onpointerenter = (e) => {
+    if (!mobile.matches && e.pointerType === "mouse") {
+      clearTimeout(hoverDelay);
+      if (active !== btn)
+        hoverDelay = setTimeout(() => showBranch(btn, true), 160);
+    }
+  };
+  btn.parentElement.onpointerleave = (e) => {
+    if (!mobile.matches && e.pointerType === "mouse") {
+      clearTimeout(hoverDelay);
+      if (
+        active === btn &&
+        !btn.nextElementSibling.contains(document.activeElement)
+      )
+        hoverDelay = setTimeout(() => showBranch(null), 190);
+    }
+  };
+}
+nav
+  .querySelectorAll(".family button")
+  .forEach(
+    (btn) =>
+      (btn.onclick = () =>
+        expandFamily(btn.ariaExpanded === "true" ? null : btn)),
+  );
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (a || (!drawer.open && !e.target.closest("#toggle,.branch"))) closeMenu();
+  if (
+    a &&
+    a.hash &&
+    a.hash === location.hash &&
+    a.closest("header,dialog,footer")
+  ) {
+    if (a.hash === "#search") $("main input[type=search]")?.focus();
+    else if (a.hash === "#products") $("#products")?.scrollIntoView();
+    else scrollTo(0, 0);
+  }
+});
+document.addEventListener("focusin", (e) => {
+  if (active && !mobile.matches && !active.parentElement.contains(e.target))
+    showBranch(null);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && active && !drawer.open) {
+    active.focus();
+    showBranch(null);
+  }
+  if (
+    e.key === "ArrowDown" &&
+    e.target.matches(".trigger") &&
+    !mobile.matches
+  ) {
+    e.preventDefault();
+    showBranch(e.target);
+    e.target.nextElementSibling.querySelector("a").focus();
+  }
+  if (
+    e.key === "/" &&
+    !e.shiftKey &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    !e.target.closest("input,textarea,select,[contenteditable]")
+  ) {
+    e.preventDefault();
+    closeMenu();
+    if (location.hash === "#search") $("main input[type=search]").focus();
+    else location.hash = "search";
+  }
+});
+mobile.addEventListener("change", syncMenu);
+syncMenu();
+
 function home() {
   main.innerHTML = `<section class="hero"><div class="wrap">
 <div class="eyebrow">STAR INDUSTRIES</div>
@@ -310,6 +456,7 @@ function render() {
   const k = location.hash.slice(1),
     id = k.split("-")[0],
     v = catalog[k];
+  markRoute(id);
   document.title = (title(k) ? title(k) + " | " : "") + "㈜스타인더스트리";
   if (localServer && k === "admin") {
     main.innerHTML =
@@ -318,32 +465,58 @@ function render() {
   }
   token = "";
   if (k === "search") {
-    main.innerHTML =
-      '<article class="wrap"><h1>제품 및 보유기술 검색</h1><input type="search" aria-label="제품 검색" placeholder="제품명 또는 키워드를 입력하세요"><div id="results"></div></article>';
-    const input = $("input[type=search]");
-    input.oninput = () => {
-      const keys = [...entries, "29", "30", "33", "34"].filter(
-        (key) =>
-          !key.startsWith("41") &&
-          [
-            title(key),
-            catalog[key].text,
-            title(key.split("-")[0]),
-            headings[key.split("-")[0]],
-            catalog[key].title,
-          ]
-            .join(" ")
-            .toLowerCase()
-            .includes(input.value.trim().toLowerCase()),
-      );
+    document.title = "제품 검색 | ㈜스타인더스트리";
+    main.innerHTML = `<article class="wrap lookup"><div class="eyebrow">PRODUCTS</div><h1>제품 및 보유기술 검색</h1>
+ <label class="lookup-bar">${glass}<input type="search" aria-label="제품 검색" placeholder="제품명, 모델명 또는 적용 분야 검색"></label>
+ <div class="filters" role="group" aria-label="검색 범위">${[[0, "전체"], ...products, [14, "보유기술"]].map(([key, name]) => `<button data-key="${key}" aria-pressed="${key === 0}">${name}</button>`).join("")}</div>
+ <div id="match-count" role="status"></div><div id="results"></div></article>`;
+    const input = $("main input[type=search]");
+    const normalize = (s) =>
+      s
+        .toLowerCase()
+        .replace(/[\s·&_-]/g, "")
+        .replace(/액추에이터|엑츄에이터/g, "액츄에이터");
+    function search() {
+      const term = normalize(input.value);
+      const filter = Number($(".filters [aria-pressed=true]").dataset.key);
+      const keys = [...entries, "29", "30", "33", "34"].filter((key) => {
+        const parent = Number(key.split("-")[0]);
+        const family = familyOf(parent);
+        return (
+          parent !== 41 &&
+          (!filter || filter === (family?.[0] || 14)) &&
+          normalize(
+            [
+              title(key),
+              catalog[key].text,
+              title(parent),
+              shortNames[parent],
+              family?.[1],
+              catalog[key].title,
+              ...catalog[key].files.map((f) => f.name),
+            ].join(" "),
+          ).includes(term)
+        );
+      });
+      $("#match-count").textContent = "검색 결과 " + keys.length + "건";
       $("#results").innerHTML = keys.length
         ? cards(keys)
-        : "검색 결과가 없습니다.";
+        : '<div class="empty">일치하는 제품이 없습니다. 다른 검색어나 제품군을 선택해 주세요.<br>' +
+          link(43, "제품 문의하기 →") +
+          "</div>";
+    }
+    $(".filters").onclick = (e) => {
+      if (!e.target.matches("button")) return;
+      $(".filters [aria-pressed=true]").ariaPressed = "false";
+      e.target.ariaPressed = "true";
+      search();
     };
-    input.oninput();
-    input.focus();
+    input.oninput = search;
+    search();
+    input.focus({ preventScroll: true });
     return;
   }
+
   const group = Object.keys(groups).find((g) => groups[g].includes(Number(id)));
   if (!group || (!v && k !== "42" && k !== "43")) return home();
   let body = "";
@@ -387,16 +560,27 @@ function render() {
     if (group === "제품소개")
       body += '<div class="buttons">' + link(42) + link(43) + "</div>";
   }
-  const family = Object.keys(headings)
-    .reverse()
-    .find((key) => Number(id) >= Number(key));
+  const family = familyOf(id)?.[0];
   const section = group === "제품소개" ? headings[family] : group;
-  const options = groups[group]
-    .map(
-      (n) =>
-        `<option value="${n}" ${String(n) === id ? "selected" : ""}>${headings[n] ? headings[n] + " · " : ""}${escapeHTML(title(n))}</option>`,
-    )
-    .join("");
+  const options =
+    group === "제품소개"
+      ? products
+          .map(
+            ([start, name]) =>
+              `<optgroup label="${name}">${familyIds(start)
+                .map(
+                  (n) =>
+                    `<option value="${n}" ${String(n) === id ? "selected" : ""}>${escapeHTML(title(n))}</option>`,
+                )
+                .join("")}</optgroup>`,
+          )
+          .join("")
+      : groups[group]
+          .map(
+            (n) =>
+              `<option value="${n}" ${String(n) === id ? "selected" : ""}>${headings[n] ? headings[n] + " · " : ""}${escapeHTML(title(n))}</option>`,
+          )
+          .join("");
   main.innerHTML =
     '<div class="banner"><div class="wrap">' +
     group +

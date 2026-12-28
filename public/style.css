@@ -112,50 +112,9 @@ nav,
 .bar img {
   width: 146px;
 }
-nav {
-  margin: auto;
-  gap: clamp(32px, 4.6vw, 82px);
-  height: 100%;
-}
-nav > div {
-  position: relative;
-  height: 100%;
-}
-nav button {
-  height: 100%;
-  font-size: 18px;
-  font-weight: 630;
-}
-nav button:hover,
-nav button[aria-expanded="true"],
-.find:hover,
 .line a:hover {
   color: var(--blue);
 }
-nav section {
-  position: absolute;
-  top: 100%;
-  display: none;
-  background: white;
-  width: 270px;
-  max-height: 75vh;
-  overflow: auto;
-  box-shadow: 0 14px 36px #00184322;
-  border-top: 3px solid var(--blue);
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 0 0 10px 10px;
-  padding: 10px;
-}
-nav button[aria-expanded="true"] + section {
-  display: block;
-}
-@media (hover: hover) and (min-width: 901px) {
-  nav > div:hover section {
-    display: block;
-  }
-}
-nav section a,
 aside a,
 strong {
   display: block;
@@ -167,7 +126,7 @@ strong {
   font-size: 14px;
   background: #f4f7fb;
 }
-nav section a:hover,
+
 aside a:hover,
 aside .active {
   color: var(--blue);
