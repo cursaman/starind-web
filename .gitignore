@@ -1,0 +1,6 @@
+work/
+outputs/
+private/
+node_modules/
+.env*
+*.log
