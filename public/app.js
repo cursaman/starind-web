@@ -187,10 +187,20 @@ async function api(route, data) {
 }
 const message =
   '<label>내용<textarea name="body" maxlength="4000" rows="7" required></textarea></label>';
+const localServer = ["localhost", "127.0.0.1"].includes(location.hostname);
 function inquiry(id) {
+  if (!localServer) {
+    const subject = encodeURIComponent("[스타인더스트리] " + title(id));
+    return `<h3>이메일 또는 전화로 문의해 주세요.</h3>
+      <p>제품명과 필요한 사양, 연락처를 함께 알려주세요.<br>아래 이메일 버튼을 누르면 메일 앱이 열립니다. 내용을 작성한 후 직접 전송해 주세요.</p>
+      <a class="btn" href="mailto:starind@hanmail.net?subject=${subject}">이메일 작성 · starind@hanmail.net</a>
+      <a class="btn" href="tel:0516099977">전화 문의 · 051-609-9977</a>
+      <p>평일 08:30~17:30　주말·공휴일 휴무</p>`;
+  }
   return `<form id="inquiry"><label>성함 또는 회사명<input name="name" maxlength="80" required></label><label>전화번호 또는 이메일<input name="contact" maxlength="150" required></label>${message}<label><input type="checkbox" name="consent" required> 문의 처리를 위한 정보 저장에 동의합니다.</label><p>개발용 접수함입니다. 이 서버에만 저장되며 회사로 발송되지 않습니다.</p><button class="btn">${title(id)} 접수</button><output></output></form>`;
 }
 async function refresh() {
+  if (!localServer) return;
   posts = await fetch("/api/posts").then((r) => r.json());
 }
 async function admin() {
@@ -249,7 +259,7 @@ function render() {
     id = k.split("-")[0],
     v = catalog[k];
   document.title = (title(k) ? title(k) + " | " : "") + "㈜스타인더스트리";
-  if (k === "admin") {
+  if (localServer && k === "admin") {
     main.innerHTML =
       '<form class="wrap" id="login"><h1>관리자 로그인</h1><input type="password" name="key" placeholder="관리자 접속 키" required><button class="btn">로그인</button></form>';
     return;
